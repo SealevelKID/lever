@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>國小自然：機械大探險</title>
+    <link rel="stylesheet" href="leverstyle.css">
+</head>
+<h1>🔧國小自然：機械大探險⚙️</h1>
+
+<body>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('lever')">槓桿島</button>
+            <button class="tab-btn" onclick="openTab('wheel')">輪軸鎮</button>
+            <button class="tab-btn" onclick="openTab('pulley')">滑輪營</button>
+            <button class="tab-btn" onclick="openTab('gear')">齒輪坊</button>
+            <button class="tab-btn" onclick="openTab('history')">時光機</button>
+        </div>
+
+        <div id="lever" class="tab-content active">
+
+            <div class="sub-tabs">
+                <button class="sub-tab-btn active" onclick="openSubTab('lever-balance')">槓桿平衡島</button>
+                <button class="sub-tab-btn" onclick="openSubTab('lever-life')">生活中的槓桿</button>
+            </div>
+
+            <div id="lever-balance" class="sub-tab-content active">
+
+                <div class="top-controls">
+                    <div class="quantity-control">
+                        <span>📦 箱子 (1kg)：</span>
+                        <button class="qty-btn" onclick="changeQty('box', -1)">−</button>
+                        <span id="display-box-count" class="qty-num">2</span>
+                        <button class="qty-btn" onclick="changeQty('box', 1)">+</button>
+                    </div>
+                    <div class="quantity-control">
+                        <span>⚖️ 砝碼 (2kg)：</span>
+                        <button class="qty-btn" onclick="changeQty('weight', -1)">−</button>
+                        <span id="display-weight-count" class="qty-num">1</span>
+                        <button class="qty-btn" onclick="changeQty('weight', 1)">+</button>
+                    </div>
+                </div>
+
+                <div class="seesaw-area">
+                    <div class="beam-container">
+                        <div id="beam" class="beam">
+                            <div class="marks">
+                                <div class="mark"></div>
+                                <div class="mark"></div>
+                                <div class="mark"></div>
+                                <div class="mark"></div>
+                                <div class="mark"></div>
+                                <div class="mark"></div>
+                                <div class="mark"></div>
+                                <div class="mark"></div>
+                                <div class="mark"></div>
+                                <div class="mark"></div>
+                                <div class="mark"></div>
+                            </div>
+                            <div id="obj-resistance" class="object">
+                                <span class="label">抗力</span>
+                                <div id="box-stack" class="stack"></div>
+                            </div>
+                            <div id="obj-effort" class="object">
+                                <span class="label">施力</span>
+                                <div id="weight-stack" class="stack"></div>
+                            </div>
+                        </div>
+                        <div id="fulcrum" class="fulcrum">🔺<span>支點</span></div>
+                    </div>
+                </div>
+
+                <div class="dashboard-horizontal">
+                    <div class="stat-group left-group">
+                        <div class="stat-top">📦 箱子 (抗力)</div>
+                        <div class="stat-middle">總重 × 力臂 ＝ 力矩</div>
+                        <div class="stat-bottom">
+                            <span id="val-r-weight">0</span> × <span id="val-r-arm">0</span> ＝ <b
+                                id="val-r-torque">0</b>
+                        </div>
+                    </div>
+
+                    <div class="stat-status">
+                        <div id="balance-status" class="status-text">準備平衡</div>
+                    </div>
+
+                    <div class="stat-group right-group">
+                        <div class="stat-top">⚖️ 砝碼 (施力)</div>
+                        <div class="stat-middle">總重 × 力臂 ＝ 力矩</div>
+                        <div class="stat-bottom">
+                            <span id="val-e-weight">0</span> × <span id="val-e-arm">0</span> ＝ <b
+                                id="val-e-torque">0</b>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <hr>
+                    <label>📍 調整支點位置：<input type="range" id="slider-fulcrum" min="1" max="9" value="5"></label>
+                    <label>📦 調整箱子位置：<input type="range" id="slider-resistance" min="0" max="10" value="2"></label>
+                    <label>⚖️ 調整砝碼位置：<input type="range" id="slider-effort" min="0" max="10" value="8"></label>
+                </div>
+
+                <div class="knowledge-point">
+                    <strong>📍 基本名詞認識：</strong><br>
+                    槓桿具有支點、施力點與抗力點，能繞著固定點或轉軸旋轉。<br>
+                    • <b>支點</b>：一個固定不動的位置，用以支撐。<br>
+                    • <b>力矩</b>：施力於物體時，物體的旋轉效果。公式為「力矩 ＝ 施力 × 力臂」。<br>
+                    • <b>省力判斷</b>：當施力臂大於抗力臂時，具有「省力」效果。<br>
+                    • <b>平衡原理</b>：左右力矩相同時（抗力矩 = 施力矩），槓桿達成平衡。
+                </div>
+
+            </div>
+            <div id="lever-life" class="sub-tab-content" style="display:none;">
+
+                <div class="split-layout">
+
+                    <div class="left-panel">
+                        <div id="analysis-info" class="compact-info-overlay" style="display:none;">
+                            <div class="info-header">
+                                <span id="info-title" class="badge-title">工具名稱</span>
+                                <span id="formula-text" class="badge-principle">原理判斷</span>
+                            </div>
+                            <p id="info-summary" class="info-desc">一句話簡介工具特性。</p>
+                            <div class="three-points-summary">
+                                📍 <span class="dot-f">支點：<b id="point-f"></b></span> |
+                                <span class="dot-e">施力：<b id="point-e"></b></span> |
+                                <span class="dot-r">抗力：<b id="point-r"></b></span>
+                            </div>
+                        </div>
+
+                        <div id="tool-image-container" class="visual-box">
+                            <p id="placeholder-text">💡 請選擇工具，觀察位置並出力！</p>
+                            <div id="active-tool-display"></div>
+                        </div>
+                    </div>
+
+                    <div class="right-panel">
+                        <div class="tool-selector compact-selector">
+                            <div class="class-group">
+                                <span>【第一類：支點在中間】</span>
+                                <div class="btn-group">
+                                    <button onclick="selectTool('scissors')">剪刀</button>
+                                    <button onclick="selectTool('hammer')">拔釘錘</button>
+                                    <button onclick="selectTool('pliers')">老虎鉗</button>
+                                </div>
+                            </div>
+                            <div class="class-group">
+                                <span>【第二類：抗力點在中間】</span>
+                                <div class="btn-group">
+                                    <button onclick="selectTool('opener')">開瓶器</button>
+                                    <button onclick="selectTool('wheelbarrow')">獨輪車</button>
+                                    <button onclick="selectTool('cutter')">裁紙刀</button>
+                                </div>
+                            </div>
+                            <div class="class-group">
+                                <span>【第三類：施力點在中間】</span>
+                                <div class="btn-group">
+                                    <button onclick="selectTool('tongs')">麵包夾</button>
+                                    <button onclick="selectTool('tweezers')">鑷子</button>
+                                    <button onclick="selectTool('chopsticks')">筷子</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="interactive-stage compact-stage">
+                            <h3 id="tool-name" style="margin-top: 0; color: #a67c52;">請選擇工具</h3>
+                            <p id="click-hint" style="margin: 5px 0;">目標：按滿能量條來完成任務！</p>
+
+                            <div class="energy-bar-container"
+                                style="width: 100%; background: #eee; border-radius: 10px; height: 25px; margin: 10px 0; position: relative;">
+                                <div id="energy-bar-fill"
+                                    style="width: 0%; background: #4caf50; height: 100%; border-radius: 10px; transition: width 0.2s;">
+                                </div>
+                                <span id="click-status"
+                                    style="position: absolute; width: 100%; left: 0; top: 2px; text-align: center; font-size: 14px; font-weight: bold; color: #333;">0
+                                    / 0</span>
+                            </div>
+
+                            <button onclick="handleActionClick()"
+                                style="padding: 10px 20px; font-size: 1.1em; cursor: pointer; background-color: #ff9800; color: white; border: none; border-radius: 5px; width: 100%;">
+                                🖱️ 點擊出力！
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="knowledge-point">
+                    <strong>✂️ 生活中的槓桿工具總結：</strong><br>
+                    • <b>支點在中間</b>：一般剪刀，不省力也不費力。花剪可以「省力」，布剪費力但方便使用。<br>
+                    • <b>抗力點在中間</b>：開瓶器、榨汁器、獨輪車，使用時必定「省力」。<br>
+                    • <b>施力點在中間</b>：麵包夾、鑷子、筷子，費力但方便操作或增加精細度。
+                </div>
+
+            </div>
+        </div>
+        <div id="wheel" class="tab-content">
+            <div class="sub-tabs">
+                <button class="sub-tab-btn active" onclick="openSubTab('wheel-gate')">魔法城門</button>
+                <button class="sub-tab-btn" onclick="openSubTab('wheel-life')">生活中的輪軸</button>
+            </div>
+
+            <div id="wheel-gate" class="sub-tab-content active">
+                <div class="split-layout">
+                    <div class="left-panel">
+                        <div class="visual-box wheel-visual-box">
+                            <div id="gate-container">
+                                <div id="magic-wheel" class="magic-wheel">
+                                    <div class="wheel-spoke spoke-1"></div>
+                                    <div class="wheel-spoke spoke-2"></div>
+                                    <div class="wheel-spoke spoke-3"></div>
+                                    <div class="wheel-spoke spoke-4"></div>
+                                    <div id="magic-axle" class="magic-axle">
+                                        <div class="keyhole"></div>
+                                    </div>
+                                    <div class="wheel-label">輪<br>(大半徑 R)</div>
+                                    <div class="axle-label">軸<br>(小半徑 r)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="right-panel">
+                        <div class="tool-selector compact-selector">
+                            <div class="class-group">
+                                <span>【請選擇開門方式】</span>
+                                <div class="btn-group">
+                                    <button onclick="setGateMode('wheel')" id="btn-mode-wheel">
+                                        施力在【輪】<br><span>(外圈)</span>
+                                    </button>
+                                    <button onclick="setGateMode('axle')" id="btn-mode-axle">
+                                        施力在【軸】<br><span>(中心)</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="interactive-stage compact-stage">
+                            <h3 id="gate-status-title" style="margin-top: 0; color: #a67c52;">請選擇施力位置</h3>
+                            <p id="gate-hint" style="margin: 5px 0;">觀察：轉動圈數與費力程度的差異！</p>
+
+                            <div class="energy-bar-container"
+                                style="width: 100%; background: #eee; border-radius: 10px; height: 25px; margin: 10px 0; position: relative;">
+                                <div id="gate-progress-bar"
+                                    style="width: 0%; background: #4caf50; height: 100%; border-radius: 10px; transition: width 0.3s;">
+                                </div>
+                                <span id="gate-progress-text"
+                                    style="position: absolute; width: 100%; left: 0; top: 2px; text-align: center; font-size: 14px; font-weight: bold; color: #333;">0%</span>
+                            </div>
+
+                            <button id="btn-turn-gate" onclick="turnGate()"
+                                style="padding: 15px 20px; font-size: 1.2em; cursor: pointer; background-color: #ff9800; color: white; border: none; border-radius: 5px; width: 100%; font-weight: bold; transition: 0.1s;">
+                                ⚙️ 點擊轉動城門！
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="knowledge-point">
+                    <strong>⭕ 輪軸的秘密：</strong><br>
+                    輪軸是槓桿的變形！軸心當作「支點」，輪半徑和軸半徑作為「力臂」。
+                </div>
+                <div class="knowledge-point">
+                    <strong>💪 施力在哪裡差很多：</strong><br>
+                    • <b>施力在輪（以輪帶軸）</b>：施力臂大於抗力臂，具有「省力」效果。例子：水龍頭把手、螺絲起子。<br>
+                    • <b>施力在軸（以軸帶輪）</b>：施力臂小於抗力臂，不能省力，但具有「費力但方便使用/操作」特性。例子：擀麵棍、電風扇。
+                </div>
+            </div>
+
+            <div id="wheel-life" class="sub-tab-content" style="display:none; position: relative; padding-top: 15px;">
+                <div class="game-header">
+                    <h3 style="color: #a67c52;">📦 請將下列工具分類到正確的箱子中！</h3>
+                    <button class="restart-btn" onclick="initWheelLifeGame()">🔄 重新開始</button>
+                </div>
+
+                <div id="unassigned-tools" class="tool-pool">
+                </div>
+
+                <div class="drop-zones-container">
+                    <div class="drop-zone zone-wheel" onclick="placeTool('wheel')">
+                        <h4>施力在「輪」 (省力)</h4>
+                        <div id="zone-wheel" class="zone-items"></div>
+                    </div>
+                    <div class="drop-zone zone-axle" onclick="placeTool('axle')">
+                        <h4>施力在「軸」 (費力但方便)</h4>
+                        <div id="zone-axle" class="zone-items"></div>
+                    </div>
+                </div>
+
+                <div class="knowledge-point" style="margin-top: 20px;">
+                    <strong>💡 判斷小技巧：</strong><br>
+                    觀察工具「手握的地方（施力點）」和「實際作用的地方（抗力點）」。<br>
+                    手握的地方比較<b>粗/大</b>，就是施力在輪；手握的地方比較<b>細/小</b>，就是施力在軸！
+                </div>
+            </div>
+        </div>
+
+        <div id="pulley" class="tab-content">
+            <div class="sub-tabs">
+                <button class="sub-tab-btn active" onclick="openSubTab('pulley-flag')">升旗大作戰</button>
+                <button class="sub-tab-btn" onclick="openSubTab('pulley-race')">工地拉力賽</button>
+            </div>
+
+            <div id="pulley-flag" class="sub-tab-content active">
+                <div class="split-layout">
+                    <div class="left-panel">
+                        <div class="visual-box pulley-visual-box">
+                            <div class="flag-stage" style="--flag-progress: 0;">
+                                <div class="pulley-top">
+                                    <div class="pulley-wheel-fixed">◎</div>
+                                </div>
+                                <div class="rope-left"></div>
+                                <div class="rope-right"></div>
+                                <div class="flag-pole"></div>
+                                <div class="flag-item">🚩</div>
+                                <div class="hand-pull">🖐️</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="right-panel">
+                        <div class="interactive-stage compact-stage">
+                            <h3 style="margin-top: 0; color: #a67c52;">任務：把旗子升到頂端！ </h3>
+                            <p style="margin: 5px 0;">觀察：手拉的方向和旗子移動的方向一樣嗎？</p>
+
+                            <div class="energy-bar-container"
+                                style="width: 100%; background: #eee; border-radius: 10px; height: 25px; margin: 15px 0; position: relative;">
+                                <div id="flag-progress-bar"
+                                    style="width: 0%; background: #4caf50; height: 100%; border-radius: 10px; transition: width 0.3s;">
+                                </div>
+                                <span id="flag-progress-text"
+                                    style="position: absolute; width: 100%; left: 0; top: 2px; text-align: center; font-size: 14px; font-weight: bold; color: #333;">0
+                                    / 5</span>
+                            </div>
+
+                            <button onclick="pullFlag()"
+                                style="padding: 15px 20px; font-size: 1.2em; cursor: pointer; background-color: #2196f3; color: white; border: none; border-radius: 5px; width: 100%; font-weight: bold;">
+                                ⬇️ 向下拉繩子！
+                            </button>
+                        </div>
+
+                        <div class="knowledge-point" style="margin-top: 15px;">
+                            <strong>🚩 定滑輪的特性：</strong>
+                            <ul style="margin-top: 10px; padding-left: 0; list-style: none;">
+                                <li style="margin-bottom: 12px;"> <b>方向改變</b>：手往下拉，旗子往上升。可以改變用力的方向，讓操作更方便！
+                                </li>
+                                <li>
+                                    <b>力學分析</b>：施力臂等於抗力臂，所以「不省力也不費力」。拉下 1 公尺的繩子，旗子也上升 1 公尺。
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pulley-race" class="sub-tab-content" style="display:none;">
+                <div class="game-header" style="margin-bottom: 15px;">
+                    <h3 style="color: #a67c52; margin: 0;">🏗️ 吊起 100kg 的水泥袋！你選哪一種？ </h3>
+                    <button class="restart-btn" onclick="resetRace()">🔄 重新開始</button>
+                </div>
+                <div class="split-layout">
+                    <div class="half-panel">
+                        <div class="visual-box race-visual-box" id="stage-fixed" style="--race-progress: 0;">
+                            <div class="physics-badge">
+                                <span class="board-title">📌 定滑輪</span>
+                                💪 拉力 ＝ 物重<br>
+                                📏 距離 ＝ 相同
+                            </div>
+
+                            <div class="pulley-wheel-fixed race-pulley">◎</div>
+                            <div class="race-rope-left"></div>
+                            <div class="race-rope-right"></div>
+                            <div class="cement-bag bag-fixed">100kg<br>水泥</div>
+                            <div
+                                style="position: absolute; left: calc(50% - 25px); top: calc(65px + (var(--race-progress) * 90px)); font-size: 1.5rem; transition: top 0.2s; z-index: 15;">
+                                🖐️</div>
+                        </div>
+                        <div class="interactive-stage compact-stage" style="margin-top: 10px;">
+                            <h4 style="margin: 5px 0; color: #d84315;">【定滑輪】</h4>
+                            <p style="font-size: 0.9em; margin: 5px 0;">很重！每次只能拉起一點點。</p>
+                            <button onclick="pullRace('fixed')"
+                                style="padding: 10px; font-size: 1.1em; cursor: pointer; background-color: #ff5722; color: white; border: none; border-radius: 5px; width: 100%;">
+                                ⬇️ 費力拉 (拉 1m)
+                            </button>
+                            <div style="font-size: 0.9em; margin-top: 5px;">進度：<span id="txt-race-fixed">0 / 5
+                                    次</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="half-panel">
+                        <div class="visual-box race-visual-box" id="stage-movable" style="--race-progress: 0;">
+                            <div class="physics-badge badge-green">
+                                <span class="board-title">📌 動滑輪</span>
+                                💪 拉力 ＝ ½物重<br>
+                                📏 距離 ＝ 兩倍
+                            </div>
+
+                            <div class="race-rope-fixed"></div>
+                            <div class="race-rope-pull"></div>
+                            <div class="pulley-wheel-movable race-pulley">◎</div>
+                            <div class="cement-bag bag-movable">100kg<br>水泥</div>
+                            <div
+                                style="position: absolute; left: calc(50% + 2px); bottom: calc(100px + (var(--race-progress) * 180px)); font-size: 1.5rem; transition: bottom 0.2s; z-index: 15;">
+                                ✊</div>
+                        </div>
+                        <div class="interactive-stage compact-stage" style="margin-top: 10px;">
+                            <h4 style="margin: 5px 0; color: #2e7d32;">【動滑輪】</h4>
+                            <p style="font-size: 0.9em; margin: 5px 0;">很輕！但要多拉一倍的繩子。</p>
+                            <button onclick="pullRace('movable')"
+                                style="padding: 10px; font-size: 1.1em; cursor: pointer; background-color: #4caf50; color: white; border: none; border-radius: 5px; width: 100%;">
+                                ⬆️ 省力拉 (拉 2m)
+                            </button>
+                            <div style="font-size: 0.9em; margin-top: 5px;">進度：<span id="txt-race-movable">0 / 10
+                                    次</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="knowledge-point">
+                    <strong>🚩 定滑輪：</strong><br>
+                    安裝在固定位置，不會隨物體移動的滑輪。施力臂等於抗力臂，不省力也不費力；但能「改變力的作用方向」，達到方便操作的目的。
+                </div>
+                <div class="knowledge-point">
+                    <strong>📦 動滑輪：</strong><br>
+                    會隨著物體一起移動的滑輪。施力臂是抗力臂的兩倍，能「省力」；但不能改變力的作用方向。如果結合兩者變成「滑輪組」，就能兼具改變施力方向與省力的雙重效果！
+                </div>
+            </div>
+        </div>
+        <div id="gear" class="tab-content">
+            <div class="sub-tabs">
+                <button class="sub-tab-btn active" onclick="openSubTab('gear-direction')">方向大偵測</button>
+                <button class="sub-tab-btn" onclick="openSubTab('gear-bike')">單車變速器</button>
+                <button class="sub-tab-btn" onclick="openSubTab('gear-clock')">齒輪鐘挑戰</button>
+            </div>
+
+            <div id="gear-direction" class="sub-tab-content active">
+                <div class="split-layout">
+                    <div class="left-panel">
+                        <div class="visual-box" style="background: #eceff1; border-color: #cfd8dc;">
+                            <div class="gear-stage" id="stage-direction">
+                                <div class="gear gear-blue spin-cw" id="dir-gear-1" style="left: 40px; top: 60px;">
+                                    <div class="gear-center"></div>
+                                </div>
+                                <div class="gear-arrow" style="left: 95px; top: 15px;">➔</div>
+
+                                <div class="gear gear-orange spin-ccw" id="dir-gear-2" style="left: 145px; top: 60px;">
+                                    <div class="gear-center"></div>
+                                </div>
+                                <div class="gear-arrow" id="dir-gear-2-arrow"
+                                    style="left: 200px; top: 15px; transition: left 0.3s, transform 0.3s; transform: translateX(-50%) scaleX(-1);">
+                                    ➔</div>
+
+                                <div class="gear-chain" id="dir-chain" style="display: none;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="right-panel">
+                        <div class="interactive-stage compact-stage">
+                            <h3 style="margin-top: 0; color: #a67c52;">這兩顆齒輪會怎麼轉？</h3>
+                            <p>按下按鈕，改變它們的連接方式！</p>
+                            <div class="btn-group" style="margin-top: 20px;">
+                                <button onclick="toggleGearConnection('direct')" id="btn-dir-direct" class="active"
+                                    style="background-color: #e0f7fa;">⚙️ 直接扣合</button>
+                                <button onclick="toggleGearConnection('chain')" id="btn-dir-chain">⛓️ 鏈條連接</button>
+                            </div>
+                        </div>
+                        <div class="knowledge-point" style="margin-top: 15px;">
+                            <strong>💡 轉動方向的秘密：</strong>
+                            <ul style="margin-top: 10px; padding-left: 0; list-style: none;">
+                                <li style="margin-bottom: 8px;"><b>直接扣合</b>：相鄰的齒輪，轉動方向「相反」！</li>
+                                <li><b>鏈條連接</b>：被鏈條或皮帶連在一起的齒輪，轉動方向「相同」！</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="gear-bike" class="sub-tab-content" style="display:none;">
+                <div class="split-layout">
+                    <div class="left-panel">
+                        <div class="visual-box" style="background: #e8f5e9; border-color: #a5d6a7;">
+                            <div class="gear-stage" id="stage-bike">
+                                <div class="gear gear-green" id="bike-front"
+                                    style="width: 100px; height: 100px; left: 20px; top: 50px;">
+                                    <div class="gear-center"></div>
+                                    <div class="pedal-arm"></div>
+                                </div>
+                                <div class="gear-arrow" style="left: 70px; top: 5px;">➔</div>
+
+                                <div class="gear gear-red" id="bike-rear"
+                                    style="width: 60px; height: 60px; left: 160px; top: 70px;">
+                                    <div class="gear-center"></div>
+                                    <div class="wheel-spokes"></div>
+                                </div>
+                                <div class="gear-arrow" style="left: 190px; top: 5px;">➔</div>
+
+                                <div class="gear-chain"
+                                    style="width: 140px; height: 80px; left: 40px; top: 60px; border-radius: 40px;">
+                                </div>
+
+                                <div id="front-rotations"
+                                    style="position: absolute; left: 15px; bottom: 5px; font-size: 0.9rem; font-weight: bold; color: #2e7d32; background: white; padding: 2px 8px; border-radius: 10px; border: 1px solid #4caf50;">
+                                    前：0 圈</div>
+                                <div id="rear-rotations"
+                                    style="position: absolute; left: 150px; bottom: 5px; font-size: 0.9rem; font-weight: bold; color: #c62828; background: white; padding: 2px 8px; border-radius: 10px; border: 1px solid #f44336;">
+                                    後：0 圈</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="right-panel">
+                        <div class="interactive-stage compact-stage">
+                            <h3 style="margin-top: 0; color: #a67c52;">選擇你的腳踏車檔位</h3>
+                            <div class="btn-group" style="margin-bottom: 15px;">
+                                <button onclick="shiftBikeGear(1)" id="btn-bike-1">1檔 (爬坡)</button>
+                                <button onclick="shiftBikeGear(2)" id="btn-bike-2">2檔 (平地)</button>
+                                <button onclick="shiftBikeGear(3)" id="btn-bike-3">3檔 (衝刺)</button>
+                            </div>
+                            <button id="btn-pedal" onclick="pedalBike()"
+                                style="padding: 15px 20px; font-size: 1.2em; cursor: pointer; background-color: #4caf50; color: white; border: none; border-radius: 5px; width: 100%; font-weight: bold;">
+                                🚴 踩下踏板！
+                            </button>
+                        </div>
+                        <div class="knowledge-point" style="margin-top: 15px;">
+                            <strong>⚙️ 變速的代價：</strong>
+                            <ul style="margin-top: 10px; padding-left: 0; list-style: none;">
+                                <li id="bike-desc-speed" style="margin-bottom: 8px;">
+                                    <b>平地模式</b>：前大後小，踩一圈後輪轉兩圈。速度快，但踩起來費力！
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="knowledge-point" style="margin-top: 20px;">
+                    <strong>🚴 腳踏車的秘密：</strong><br>
+                    腳踏板帶動前齒輪（以輪帶軸，省力）➔ 透過鏈條傳送 ➔ 帶動後齒輪轉動後輪（以軸帶輪，費力）。因為後輪的半徑大於腳踏板轉動的半徑，所以整體來看，腳踏車屬於「費力的工具」！
+                </div>
+            </div>
+
+            <div id="gear-clock" class="sub-tab-content" style="display:none;">
+                <div class="game-header">
+                    <h3 style="color: #a67c52;">⏱️ 修理時鐘！請選擇適合的齒輪</h3>
+                    <button class="restart-btn" onclick="resetClock()">🔄 重新開始</button>
+                </div>
+
+                <div class="split-layout">
+                    <div class="left-panel">
+                        <div class="visual-box" style="background: #fff3e0; border-color: #ffcc80;">
+                            <div class="gear-stage" id="stage-clock">
+                                <div class="gear gear-blue" id="clock-main-gear"
+                                    style="width: 120px; height: 120px; left: 10px; top: 40px; transition: transform 3s ease-in-out;">
+                                    <div class="gear-center"
+                                        style="font-size: 12px; line-height: 20px; color: white; font-weight: bold;">
+                                        60齒
+                                    </div>
+                                    <div class="clock-hand-minute"></div>
+                                </div>
+                                <div id="clock-target"
+                                    style="position: absolute; width: 60px; height: 60px; left: 130px; top: 70px; border: 3px dashed #ff9800; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #ff9800; font-size: 24px; font-weight: bold; background: rgba(255,255,255,0.5);">
+                                    ?</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="right-panel">
+                        <div class="interactive-stage compact-stage">
+                            <p id="clock-desc" style="text-align: left; font-size: 0.95em; min-height: 85px;">
+                                動力大齒輪有 <b>60齒</b>，我們想裝上橘色小齒輪來帶動秒針。<br><br>請選擇下方不同的齒輪，觀察它們的轉速變化！
+                            </p>
+                            <div class="btn-group" style="flex-direction: column; gap: 10px; margin-top: 15px;">
+                                <button onclick="checkClockGear(10)" class="tool-choice-btn">⚙️ 10 齒</button>
+                                <button onclick="checkClockGear(20)" class="tool-choice-btn">⚙️ 20 齒</button>
+                                <button onclick="checkClockGear(30)" class="tool-choice-btn">⚙️ 30 齒</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="knowledge-point">
+                    <strong>⚙️ 真實時鐘的秘密：小幫手齒輪（惰輪）</strong><br>
+                    為了解決方向相反的問題，真實的時鐘會在中間加入一顆負責傳話的「小幫手齒輪」。<br>
+                    • <b>傳遞方向：</b>藍色大齒輪（順時針） ➔ 中間小幫手（逆時針） ➔ 橘色小齒輪（順時針）。<br>
+                    經過一次翻轉，時鐘裡的指針就能乖乖朝同一個方向前進囉！
+                </div>
+            </div>
+        </div>
+        <div id="history" class="tab-content">
+            <div class="sub-tabs">
+                <button class="sub-tab-btn active" onclick="openSubTab('history-pyramid')">金字塔搬磚</button>
+                <button class="sub-tab-btn" onclick="openSubTab('history-catapult')">防衛投石器</button>
+                <button class="sub-tab-btn" onclick="openSubTab('history-toilet')">馬桶透視鏡</button>
+            </div>
+
+            <div id="history-pyramid" class="sub-tab-content active">
+                <div class="split-layout">
+                    <div class="left-panel">
+                        <div class="visual-box" style="background: #fff8e1; border-color: #ffecb3; padding: 0;">
+                            <div id="pyramid-stage"
+                                style="position: relative; width: 100%; height: 260px; border-radius: 12px;">
+                                <div
+                                    style="position: absolute; bottom: 0; width: 100%; height: 30px; background: #d7ccc8; border-top: 4px solid #a1887f; z-index: 10;">
+                                </div>
+
+                                <div id="pyramid-dynamic-structure"
+                                    style="position: absolute; right: 5px; bottom: 30px; height: 200px; z-index: 1;">
+                                    <div class="pyramid-platform"
+                                        style="position: absolute; right: 0; top: 0; width: 60px; height: 35px; background: #e6c27a; border: 3px solid #c89f53; border-radius: 4px; display: flex; align-items: center; justify-content: center; z-index: 2;">
+                                        <span style="color: #795548; font-weight: bold; font-size: 1rem;">終點</span>
+                                    </div>
+                                    <div class="pyramid-wall"
+                                        style="position: absolute; right: 0; top: 35px; width: 60px; height: 165px; background: #c89f53; border-right: 3px solid #c89f53; z-index: 1;">
+                                    </div>
+
+                                    <div id="pyramid-slope-wrapper"
+                                        style="position: absolute; right: 60px; bottom: 0; width: 150px; height: 200px; transition: width 0.4s ease-out;">
+                                        <div
+                                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #c89f53; clip-path: polygon(0 100%, 100% 100%, 100% 0);">
+                                        </div>
+
+                                        <div id="stone-group-v2" class="stone-group-v2">
+                                            <div class="worker-emoji">👷🏽‍♂️</div>
+                                            <div class="stone-block">巨石</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="right-panel">
+                        <div class="interactive-stage compact-stage">
+                            <h3 style="margin-top: 0; color: #a67c52;">挑戰金字塔，由下往上推！</h3>
+                            <div class="controls" style="margin: 15px 0; padding: 10px; background: #fff;">
+                                <label>📐 選擇坡度挑戰：
+                                    <input type="range" id="slider-slope" min="1" max="3" value="2">
+                                </label>
+                                <div
+                                    style="display: flex; justify-content: space-between; font-size: 0.8em; color: #666; padding: 0 10px;">
+                                    <span>平緩 (需耐心)</span>
+                                    <span>適中</span>
+                                    <span>陡峭 (超費力)</span>
+                                </div>
+                            </div>
+                            <div id="pyramid-progress-text"
+                                style="text-align: center; font-weight: bold; color: #d84315; margin-bottom: 10px;">進度：0
+                                / 10</div>
+                            <button id="btn-push-stone" onclick="pushStone()"
+                                style="padding: 15px 20px; font-size: 1.2em; cursor: pointer; background-color: #ff9800; color: white; border: none; border-radius: 5px; width: 100%; font-weight: bold; transition: 0.2s;">
+                                🧱 用力推！
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="knowledge-point">
+                    <strong>📐 斜面與螺旋：</strong><br>
+                    斜面可以延長操作距離來達到「省力」的效果。斜面角度「越小」，搬運物體越省力。螺旋相當於「纏繞在圓柱上的斜面」，螺紋越密，使用時越省力。
+                </div>
+            </div>
+            <div id="history-catapult" class="sub-tab-content" style="display:none;">
+                <div class="split-layout">
+                    <div class="left-panel">
+                        <div class="visual-box"
+                            style="background: #e0f2f1; border-color: #b2dfdb; overflow: hidden; position: relative;">
+                            <div id="castle-target"
+                                style="position: absolute; right: 10px; bottom: 30px; font-size: 3rem; z-index: 1;">🏰
+                            </div>
+
+                            <div id="catapult-stage"
+                                style="position: absolute; left: 20px; bottom: 30px; width: 120px; height: 100px; z-index: 2;">
+                                <div
+                                    style="position: absolute; bottom: 0; left: 10px; width: 60px; height: 20px; background: #795548; border-radius: 5px;">
+                                </div>
+
+                                <div id="cata-fulcrum"
+                                    style="position: absolute; bottom: 20px; left: 35px; width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 20px solid #d84315; transition: left 0.3s;">
+                                </div>
+
+                                <div id="cata-arm"
+                                    style="position: absolute; bottom: 40px; left: 0; width: 100px; height: 6px; background: #8d6e63; border-radius: 3px; transform-origin: 45px center; transition: transform 0.1s;">
+                                    <div
+                                        style="position: absolute; left: -10px; top: -10px; width: 20px; height: 25px; background: #455a64; border-radius: 3px; color: white; font-size: 10px; display: flex; justify-content: center; align-items: center;">
+                                        重物</div>
+                                    <div id="cata-stone"
+                                        style="position: absolute; right: -5px; top: -15px; font-size: 1.5rem; transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);">
+                                        🪨</div>
+                                </div>
+                            </div>
+
+                            <div
+                                style="position: absolute; bottom: 0; width: 100%; height: 30px; background: #a5d6a7; border-top: 4px solid #81c784; z-index: 0;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="right-panel">
+                        <div class="interactive-stage compact-stage">
+                            <h3 style="margin-top: 0; color: #a67c52;">調整支點，發射投石器！</h3>
+                            <p style="text-align: left; font-size: 0.9em; color: #555;">
+                                觀察：支點靠近哪一邊，石頭才能飛得最遠？
+                            </p>
+
+                            <div class="btn-group" style="margin: 15px 0;">
+                                <button id="btn-cata-near" onclick="setCatapultFulcrum('near')">支點靠近石頭<br><span
+                                        style="font-size: 0.8em;">(省力)</span></button>
+                                <button id="btn-cata-mid" onclick="setCatapultFulcrum('mid')" class="active"
+                                    style="background-color: #eee;">支點在正中間<br><span
+                                        style="font-size: 0.8em;">(平衡)</span></button>
+                                <button id="btn-cata-far" onclick="setCatapultFulcrum('far')">支點遠離石頭<br><span
+                                        style="font-size: 0.8em;">(費力)</span></button>
+                            </div>
+
+                            <button id="btn-fire" onclick="fireCatapult()"
+                                style="padding: 15px 20px; font-size: 1.2em; cursor: pointer; background-color: #ff5722; color: white; border: none; border-radius: 5px; width: 100%; font-weight: bold;">
+                                🔥 發射！
+                            </button>
+                        </div>
+                        <div class="knowledge-point" style="margin-top: 15px;">
+                            <strong>🪨 投石機大解密：</strong><br>
+                            • <b>槓桿類型</b>：它是支點在中間的「第一類槓桿」。<br>
+                            • <b>秘密交換</b>：用「力氣」換「距離」！雖然按下去很費力，但石頭能飛得又快又遠。<br>
+                            • <b>觀察重點</b>：支點離石頭<b>越遠</b>（抗力臂越長），石頭就被甩得<b>越快、越遠</b>喔！
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="history-toilet" class="sub-tab-content" style="display:none;">
+                <div class="split-layout">
+                    <div class="left-panel">
+                        <div class="visual-box" style="background: #e0f7fa; border-color: #b2ebf2;">
+                            <div id="toilet-stage"
+                                style="position: relative; width: 100%; height: 220px; display: flex; justify-content: center; align-items: flex-end;">
+                                <div class="toilet-tank-box">
+                                    <div id="tank-water-fill" class="tank-water-fill"></div>
+                                    <div class="drain-hole"></div>
+                                    <div id="toilet-flapper" class="toilet-flapper"></div>
+                                    <div class="fill-pipe-body"></div>
+                                    <div id="toilet-float-arm" class="toilet-float-arm">
+                                        <div class="toilet-float-ball"></div>
+                                    </div>
+                                    <div class="handle-pivot"></div>
+                                    <div id="toilet-inner-lever" class="toilet-inner-lever"></div>
+                                    <div id="toilet-outer-handle" class="toilet-outer-handle"></div>
+                                    <div id="toilet-chain" class="toilet-chain"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="right-panel">
+                        <div class="interactive-stage compact-stage">
+                            <h3 style="margin-top: 0; color: #a67c52;">透視馬桶沖水機關</h3>
+                            <p style="text-align: left; font-size: 0.95em; color: #555;">
+                                觀察按下把手後，裡面的零件是怎麼連動的？
+                            </p>
+                            <div class="energy-bar-container"
+                                style="width: 100%; background: #bbdefb; border-radius: 10px; height: 15px; margin: 20px 0; position: relative;">
+                                <div id="water-level-bar"
+                                    style="width: 100%; background: #2196f3; height: 100%; border-radius: 10px; transition: width 2s linear;">
+                                </div>
+                                <span
+                                    style="position: absolute; width: 100%; left: 0; top: -20px; text-align: center; font-size: 12px; font-weight: bold; color: #1565c0;">水箱水位</span>
+                            </div>
+                            <button id="btn-flush" onclick="flushToilet()"
+                                style="padding: 15px 20px; font-size: 1.2em; cursor: pointer; background-color: #03a9f4; color: white; border: none; border-radius: 5px; width: 100%; font-weight: bold;">
+                                🚽 壓下沖水把手！
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="knowledge-point">
+                    <strong>🚽 馬桶裡的機械：</strong><br>
+                    沖水把手應用「槓桿原理」。出水閥受「重力」作用落下蓋住出水孔。浮球受到向上的「浮力」上抬關閉進水閥。
+                </div>
+            </div>
+
+            <div id="success-modal" class="custom-modal">
+                <div class="modal-content">
+                    <div class="modal-icon">✨</div>
+                    <h3 id="modal-title">任務成功！</h3>
+                    <p id="modal-desc">使用工具完成了任務！</p>
+                </div>
+            </div>
+
+        </div>
+        <script src="leverscript.js"></script>
+
+</body>
+
+</html>
